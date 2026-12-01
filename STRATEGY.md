@@ -46,19 +46,28 @@ Buy **at the floor**, sell **into the spike**:
 Best version v4: dev PnL **-0.0422 SOL** (90% interval -0.0615..-0.0243 SOL),
 gross price PnL ≈ -0.4% per trade — essentially breakeven before costs — but
 round-trip costs (2.5% curve fees + ~1.4% fixed tx fees on ~0.0125 SOL
-stakes) drag every version negative. Two other families were tested offline
-and rejected without a grade: a completion-chaser (buy real reserve >= 20
-SOL, ride to migration) looks +25-40% gross if fills are assumed at the
-signal price, but with the real 2-slot fill latency it is -5% to -17% gross
-per trade — fills land at the top of the burst; and a second-leg dip-buy is
-impossible because price and real reserve move together (price back at the
-floor implies real reserve < 1 SOL, below the countable buy size).
+stakes) drag every version negative.
+
+Stress test (grade-local --stress 20, --stress-jobs 2, on the committed
+HEAD): median **-0.0445 SOL**, p10 -0.0604 SOL, p90 -0.0298 SOL, **20 of 20
+copies lost money**, dev rank 10 of 21 — the dev score sits mid-pack, so
+there is no dev-window overfitting; the strategy is uniformly negative
+across rebuilt windows.
 
 ## Verdict
 
 **TIDAK lolos ambang submit** (syarat: dev PnL > 0 DAN median stress > 0).
-Dev PnL v4 negatif (-0.0422 SOL) dan 90% interval sepenuhnya di bawah nol.
-Bot ini adalah yang terbaik dari semua varian yang diuji — jauh lebih baik
-dari pilot momentum (-9.60 SOL), reversion (-3.94 SOL) dan sniper (-0.49
-SOL) — tapi tetap tidak memenuhi syarat hadiah (net PnL > 0). Jangan submit;
-kuota tidak terbuang.
+Dev PnL v4 negatif (-0.0422 SOL), median stress negatif (-0.0445 SOL, 20/20
+surrogate rugi), dan 90% interval sepenuhnya di bawah nol. Bot ini adalah
+yang terbaik dari semua varian yang diuji — jauh lebih baik dari pilot
+momentum (-9.60 SOL), reversion (-3.94 SOL) dan sniper (-0.49 SOL) — tapi
+tetap tidak memenuhi syarat hadiah (net PnL > 0). Jangan submit; kuota
+tidak terbuang.
+
+Two other families were tested offline and rejected without a grade: a
+completion-chaser (buy real reserve >= 20 SOL, ride to migration) looks
++25-40% gross if fills are assumed at the signal price, but with the real
+2-slot fill latency it is -5% to -17% gross per trade — fills land at the
+top of the burst; and a second-leg dip-buy is impossible because price and
+real reserve move together (price back at the floor implies real reserve
+< 1 SOL, below the countable buy size).
